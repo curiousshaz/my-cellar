@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="My Cellar：给葡萄酒爱好者的私人品鉴藏宝册。产品蓝图与可交互高保真原型。">
+<meta name="theme-color" content="#1D0C15">
+<title>My Cellar · 私人品鉴手帐与交互原型</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<a class="skip-link" href="#prototype">跳到可交互原型</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-cellar" viewBox="0 0 24 24"><path d="M4 20V10a8 8 0 0 1 16 0v10"/><path d="M3 20h18"/><path d="M10 17v-5.5c0-1 .8-1.3.8-2.5h2.4c0 1.2.8 1.5.8 2.5V17z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14c2.3.5 4 2.7 4 5.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8-8 9-4.6-1-8-4-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="My Cellar 首页">
+      <span class="brand-seal" aria-hidden="true">M</span>
+      <span class="brand-text">My Cellar<small>PRIVATE WINE JOURNAL</small></span>
+    </a>
+    <nav class="nav" aria-label="页面导航">
+      <a href="#why">设计判断</a>
+      <a href="#loop">核心回路</a>
+      <a href="#mechanics">寻宝机制</a>
+      <a href="#build">技术落地</a>
+    </nav>
+    <a class="nav-cta" href="#prototype">试玩原型 <svg class="icon"><use href="#i-arrow"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">A FIELD GUIDE TO YOUR TASTING MEMORIES</p>
+        <h1>把喝过的每一瓶，<br>变成<span class="gold">私人的宝藏</span>。</h1>
+        <p class="hero-lead">My Cellar 是一本属于你的私人品鉴手帐。拍下酒标，收下一段风味记忆；点亮地图上的风土邮戳；再和懂你的人，碰一次杯。</p>
+        <div class="hero-pills" aria-label="产品关键词">
+          <span class="hero-pill"><i></i>私人酒窖</span>
+          <span class="hero-pill"><i></i>酒标寻宝</span>
+          <span class="hero-pill"><i></i>好友共饮</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-gold" href="#prototype">打开可交互原型 <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="link-quiet" href="#why">先看设计判断 <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="hero-meta"><span>CONCEPT PROTOTYPE · V0.1</span><span>无需安装 · 数据仅保存在本机</span></p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <span class="hero-dot d1"></span><span class="hero-dot d2"></span><span class="hero-dot d3"></span>
+        <span class="hero-cross c1">+</span><span class="hero-cross c2">+</span>
+
+        <div class="hero-passport">
+          <div class="hp-top"><span>WINE PASSPORT</span><span>Vol. 01</span></div>
+          <h4>风味护照</h4>
+          <p>已点亮 <b>4</b> 个产区</p>
+          <div class="hp-stamps">
+            <span class="hp-stamp" style="--rot:-9deg;--c:#7B2838">BOUR<br>GOGNE</span>
+            <span class="hp-stamp" style="--rot:6deg;--c:#425B46">LOIRE</span>
+            <span class="hp-stamp" style="--rot:-3deg;--c:#8A5A22">PRIORAT</span>
+            <span class="hp-stamp" style="--rot:8deg;--c:#5A516B">CHAM<br>PAGNE</span>
+            <span class="hp-stamp hp-empty" style="--rot:-5deg">NEXT</span>
+            <span class="hp-stamp hp-empty" style="--rot:4deg">?</span>
+          </div>
+        </div>
+
+        <div class="hero-treasure">
+          <div class="ht-top"><span>PRIVATE CELLAR</span><span>TREASURE No. 004</span></div>
+          <div class="ht-bottle" id="heroBottle"></div>
+          <div class="ht-info">
+            <p class="ht-maker">DOMAINE DES SECRETS</p>
+            <h2>Clos des Secrets</h2>
+            <p>2019 · PINOT NOIR · BOURGOGNE</p>
+          </div>
+          <div class="ht-bottom">
+            <span class="ht-tags">覆盆子 · 湿森林 · 丁香</span>
+            <span class="ht-stars">
+              <svg class="icon fill"><use href="#i-star"/></svg><svg class="icon fill"><use href="#i-star"/></svg><svg class="icon fill"><use href="#i-star"/></svg><svg class="icon fill"><use href="#i-star"/></svg><svg class="icon fill"><use href="#i-star"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-seal"><span>M</span><span>C</span></div>
+
+        <div class="hero-sticker">
+          <span class="hs-icon"><svg class="icon fill"><use href="#i-sparkle"/></svg></span>
+          <span><b>新宝藏已入库</b><small>TREASURE FOUND · No. 004</small></span>
+        </div>
+        <div class="hero-mini-card">
+          <small>TASTING MEMORY</small>
+          <p>“像在雨后的森林里散步。”</p>
+          <span>2026.11.08 · 上海</span>
+        </div>
+      </div>
+    </div>
+    <div class="wrap hero-foot">
+      <span><b>01</b> 识别是候选，不是判决</span>
+      <span><b>02</b> 私人优先，分享由你决定</span>
+      <span><b>03</b> 不奖励酒量，只奖励好奇</span>
+    </div>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <section class="section why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">WHY IT WORKS · 设计判断</p>
+        <h2>不是一个更漂亮的酒评网站，<br>而是<span class="accent-wine">一本会玩的私人酒窖。</span></h2>
+        <p>爱好者缺的往往不是更多评分，而是一个足够省事、足够私人、又有一点惊喜的地方，安放那些“值得记住的一口”。</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <div class="why-no"><span>01</span><span class="why-glyph"><svg class="icon"><use href="#i-camera"/></svg></span></div>
+          <h3>先存下，再慢慢懂。</h3>
+          <p>镜头一举，酒标变成身份卡。AI 只给候选，由你来确认；认不出也能先存成“待认领的宝藏”。不让一次识别失败，打断一个值得记住的夜晚。</p>
+          <span class="why-tag">10 秒开记 · 支持离线</span>
+        </article>
+        <article class="why-card">
+          <div class="why-no"><span>02</span><span class="why-glyph"><svg class="icon"><use href="#i-bookmark"/></svg></span></div>
+          <h3>同一瓶酒，<br>可以有第二次心动。</h3>
+          <p>把“酒款身份”和“这一次的你”分成两层。再次遇见同一款酒，会多一枚新的品鉴故事，而不是覆盖旧记忆。年份会变，同桌的人也会变。</p>
+          <span class="why-tag">Wine ≠ Entry</span>
+        </article>
+        <article class="why-card">
+          <div class="why-no"><span>03</span><span class="why-glyph"><svg class="icon"><use href="#i-sparkle"/></svg></span></div>
+          <h3>好玩来自发现，<br>不来自酒量。</h3>
+          <p>邮戳、地图、盲猜与合作任务，奖励的是好奇、记忆和分享。我们不为杯数、价格或“连续喝了几天”排名。微醺是享受，不是 KPI。</p>
+          <span class="why-tag">Curiosity &gt; Consumption</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOOP ============ -->
+  <section class="loop" id="loop">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">THE LOOP · 核心回路</p>
+        <h2>五个动作，一圈一圈，<br>把喜欢的东西留下来。</h2>
+        <p>先让记录轻到没有负担，再让每一次探索留下看得见的回声。私人价值站稳之后，分享和寻宝才会自然发生。</p>
+      </div>
+      <div class="loop-steps">
+        <div class="loop-step">
+          <div class="loop-icon">拍</div>
+          <span class="loop-en">CAPTURE</span>
+          <h3>拍下相遇</h3>
+          <p>拍下酒标，查看候选与置信度，你点头，它才入库。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-icon">藏</div>
+          <span class="loop-en">KEEP</span>
+          <h3>藏进酒窖</h3>
+          <p>收进私人酒窖，生成一枚有编号的藏宝卡。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-icon">戳</div>
+          <span class="loop-en">STAMP</span>
+          <h3>盖下邮戳</h3>
+          <p>新产区、新葡萄、新国家，点亮风土地图。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-icon">享</div>
+          <span class="loop-en">SHARE</span>
+          <h3>分享这一口</h3>
+          <p>做一张藏宝卡，或拉朋友进同一场酒局。</p>
+        </div>
+        <div class="loop-step">
+          <div class="loop-icon">寻</div>
+          <span class="loop-en">SEEK</span>
+          <h3>继续去寻宝</h3>
+          <p>接任务、猜盲盒、看朋友的藏宝图，与回忆重逢。</p>
+        </div>
+      </div>
+      <div class="loop-caption">
+        <span>一个人记录</span><i></i><span>两个人碰杯</span><i></i><span>一群人各自发现</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROTOTYPE ============ -->
+  <section class="section prototype" id="prototype">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">THE PROTOTYPE · 可交互高保真原型</p>
+        <h2>来，替小满翻开<span class="gold">今晚的藏宝册</span>。</h2>
+        <p>从中间相机开始，亲手走一遍“拍 → 藏 → 戳 → 享 → 寻”。右侧任务会跟着你的操作自动点亮。</p>
+      </div>
+
+      <div class="proto-grid">
+        <div class="phone-column">
+          <div class="phone-shell">
+            <div class="phone-screen" id="phoneScreen">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-status" id="phoneStatus" aria-hidden="true">
+                <span>9:41</span>
+                <span class="ps-icons"><i></i><i></i><i></i><i class="ps-bat"></i></span>
+              </div>
+
+              <div class="app-viewport" id="appViewport">
+                <section class="app-screen active" data-screen="cellar" id="screen-cellar" aria-label="我的酒窖"></section>
+                <section class="app-screen" data-screen="map" id="screen-map" aria-label="藏宝图"></section>
+                <section class="app-screen" data-screen="friends" id="screen-friends" aria-label="酒友"></section>
+                <section class="app-screen" data-screen="profile" id="screen-profile" aria-label="我的藏宝档案"></section>
+              </div>
+
+              <nav class="bottom-nav" id="bottomNav" aria-label="应用主导航">
+                <button class="nav-item active" type="button" data-screen="cellar">
+                  <svg class="icon"><use href="#i-cellar"/></svg><span>酒窖</span>
+                </button>
+                <button class="nav-item" type="button" data-screen="map">
+                  <svg class="icon"><use href="#i-map"/></svg><span>藏宝图</span>
+                </button>
+                <div class="nav-scan">
+                  <button class="scan-btn" type="button" id="navScanBtn" aria-label="拍照记录一瓶酒" data-action="open-scan">
+                    <svg class="icon"><use href="#i-camera"/></svg>
+                  </button>
+                  <span>寻宝</span>
+                </div>
+                <button class="nav-item" type="button" data-screen="friends">
+                  <svg class="icon"><use href="#i-friends"/></svg><span>酒友</span>
+                </button>
+                <button class="nav-item" type="button" data-screen="profile">
+                  <svg class="icon"><use href="#i-user"/></svg><span>我的</span>
+                </button>
+              </nav>
+
+              <div class="app-overlay" id="detailOverlay" aria-hidden="true"></div>
+              <div class="app-overlay" id="shareOverlay" aria-hidden="true"></div>
+              <div class="app-overlay" id="editOverlay" aria-hidden="true"></div>
+              <div class="app-overlay" id="roomOverlay" aria-hidden="true"></div>
+              <div class="app-overlay" id="scanOverlay" aria-hidden="true"></div>
+              <div class="app-overlay" id="celebrateOverlay" aria-hidden="true"></div>
+              <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+          <p class="phone-caption"><span class="pulse-dot"></span>可交互原型 · 点击屏幕里的相机按钮开始寻宝</p>
+        </div>
+
+        <aside class="proto-side" aria-label="试玩任务与设计注解">
+          <div class="side-card tasks-card">
+            <div class="side-card-head">
+              <div><p class="side-kicker">TRY IT YOURSELF</p><h3>试玩任务</h3></div>
+              <span class="task-progress" id="taskProgress">0 / 4</span>
+            </div>
+            <div class="task-progress-bar"><i id="taskProgressBar"></i></div>
+            <div class="side-tasks" id="sideTasks"></div>
+            <div class="task-complete" id="taskComplete">
+              <span><svg class="icon"><use href="#i-sparkle"/></svg></span>
+              <p><b>核心回路，走通了。</b><small>真实产品里，这就是一个人愿意再打开它的理由。</small></p>
+            </div>
+          </div>
+
+          <div class="side-card notes-card">
+            <p class="side-kicker">DESIGN NOTES · 设计注解</p>
+            <ul class="note-list">
+              <li><b>先存下，再补全。</b><span>识别失败或信号不好都不阻断记录。新酒先落袋，细节可以慢慢补。</span></li>
+              <li><b>客观身份 ≠ 私人记忆。</b><span>酒款资料共享；品鉴、地点与故事属于你。同一款酒可以记录很多次。</span></li>
+              <li><b>奖励好奇，不奖励酒量。</b><span>邮戳看探索与分享，不设饮酒量榜，也不按价格定义稀有度。</span></li>
+            </ul>
+          </div>
+
+          <div class="side-actions">
+            <button class="side-reset" type="button" id="sideReset"><svg class="icon"><use href="#i-close"/></svg>重置试玩</button>
+            <span>所有操作仅保存在本机浏览器</span>
+          </div>
+          <p class="side-disclaimer">这是概念原型：酒款、人物与酒标均为虚构设计。识别、分享与酒局为交互演示，不连接真实相机，也不会上传照片。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MECHANICS ============ -->
+  <section class="section mechanics" id="mechanics">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">THE PLAY · 寻宝机制</p>
+        <h2>把收藏变成游戏，<br>但别把它变成另一份工作。</h2>
+        <p>游戏感来自“我又发现了一点新东西”，而不是“我还差多少才能解锁”。每一层机制，都服务于探索、记忆或分享。</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento bento-passport">
+          <div class="bento-copy">
+            <p class="bento-kicker">WINE PASSPORT · 图鉴</p>
+            <h3>葡萄酒护照</h3>
+            <p>第一次探索的产区、品种与国家，都会盖下一枚邮戳。护照不看你喝得多贵，只看你走得多远。</p>
+          </div>
+          <div class="passport-stamps" aria-hidden="true">
+            <span class="big-stamp" style="--rot:-8deg;--c:#F1C983">BOUR<br>GOGNE<small>FRANCE</small></span>
+            <span class="big-stamp" style="--rot:5deg;--c:#D7B2A1">PRIORAT<small>ESPAÑA</small></span>
+            <span class="big-stamp" style="--rot:-4deg;--c:#AFC4AE">LOIRE<small>FRANCE</small></span>
+            <span class="big-stamp big-empty" style="--rot:7deg">NEXT<small>?</small></span>
+          </div>
+        </article>
+
+        <article class="bento bento-map">
+          <div class="bento-copy">
+            <p class="bento-kicker">DUAL MAPS · 双地图</p>
+            <h3>两张地图，两种走法</h3>
+            <p>“酒杯足迹”记住在哪喝过；“风土地图”点亮你探索过的原产地。一次是为记忆，一次是为远行。</p>
+          </div>
+          <div class="map-doodle" aria-hidden="true">
+            <svg viewBox="0 0 320 150" fill="none">
+              <path d="M16 112C58 54 92 128 142 86S221 26 294 58" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 6" stroke-linecap="round"/>
+              <circle cx="16" cy="112" r="7" fill="currentColor"/><circle cx="142" cy="86" r="7" fill="currentColor"/><circle cx="294" cy="58" r="7" fill="currentColor"/>
+              <circle cx="16" cy="112" r="15" stroke="currentColor" stroke-opacity=".25"/><circle cx="142" cy="86" r="15" stroke="currentColor" stroke-opacity=".25"/><circle cx="294" cy="58" r="15" stroke="currentColor" stroke-opacity=".25"/>
+              <text x="4" y="141">周五晚餐</text><text x="116" y="113">山边酒馆</text><text x="246" y="90">下一站</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="bento bento-quest">
+          <p class="bento-kicker">WEEKLY QUEST · 探索任务</p>
+          <h3>这周，去开一瓶没喝过的</h3>
+          <p>任务只负责给好奇心一个方向，不制造“断签就前功尽弃”的焦虑。</p>
+          <div class="quest-demo" aria-hidden="true">
+            <div class="qd-row done"><span><svg class="icon"><use href="#i-check"/></svg></span>收下一枚新产区邮戳</div>
+            <div class="qd-row"><span></span>为它写一句风味线索</div>
+            <div class="qd-row"><span></span>把藏宝卡发给一位酒友</div>
+          </div>
+          <div class="quest-reward"><span>完成奖励</span><b>+20 寻宝值</b></div>
+        </article>
+
+        <article class="bento bento-mystery">
+          <p class="bento-kicker">MYSTERY CARD · 盲猜</p>
+          <div class="mystery-demo" aria-hidden="true">
+            <span class="mystery-q">?</span>
+            <span class="mystery-clue">白花</span><span class="mystery-clue c2">蜂蜜</span><span class="mystery-clue c3">高酸</span>
+          </div>
+          <h3>发一张“不露脸”的宝藏卡</h3>
+          <p>朋友根据线索猜葡萄品种。答案揭晓，出题人和猜题人一起得到一枚合作邮戳。</p>
+        </article>
+
+        <article class="bento bento-room">
+          <p class="bento-kicker light">TASTING ROOM · 共饮</p>
+          <div class="room-demo" aria-hidden="true">
+            <span class="mini-avatar a1">岚</span><span class="mini-avatar a2">满</span><span class="mini-avatar a3">K</span><span class="mini-avatar a4">M</span>
+            <span class="room-count">+ 6 枚公共宝藏</span>
+          </div>
+          <h3>今晚的酒局，<br>一起填满一只宝箱</h3>
+          <p>同桌的人各自记下自己那一口。没有标准答案，只有同一瓶酒的好几个切面。</p>
+        </article>
+      </div>
+
+      <div class="memory-strip">
+        <span class="memory-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+        <div><p class="bento-kicker">A LETTER FROM LAST YEAR · 回忆邮差</p><h3>“去年的今天，你开了这瓶酒。”</h3><p>时间会把一条普通记录变成礼物。我们只在值得重逢的节点轻轻敲门，不制造打卡焦虑。</p></div>
+        <span class="memory-tag">记忆 · 也是收藏的一部分</span>
+      </div>
+
+      <div class="not-doing">
+        <span class="nd-label"><svg class="icon"><use href="#i-shield"/></svg>我们刻意不做</span>
+        <ul>
+          <li>饮酒量排行榜</li>
+          <li>按价格定义“稀有”</li>
+          <li>连续饮酒打卡</li>
+          <li>用优惠诱导多喝</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUILD ============ -->
+  <section class="section build" id="build">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FROM PROTOTYPE TO PRODUCT · 技术落地</p>
+        <h2>先搭一条能跑通的最小闭环，<br>再让朋友和故事长进来。</h2>
+        <p>最该先验证的不是“功能有多少”，而是三件事：酒标识别够不够省事、记录会不会被持续使用、私人价值能不能自然带出分享。</p>
+      </div>
+
+      <div class="build-grid">
+        <div class="arch-card">
+          <div class="arch-head"><div><p class="bento-kicker light">RECOMMENDED STACK · 建议架构</p><h3>一条“先存后补”的记录管线</h3></div><span class="arch-badge">MVP</span></div>
+          <div class="arch-layer">
+            <span class="arch-label">01 · 体验层</span>
+            <div class="arch-tags"><span>Flutter 跨端 App<small>或小程序先行验证</small></span><span>相机 / 相册</span><span>离线酒窖</span><span>藏宝卡 / 酒友 / 任务</span></div>
+          </div>
+          <div class="arch-connector"><i></i><span>上传即保存 · 识别异步返回 · 失败可重试</span><i></i></div>
+          <div class="arch-layer">
+            <span class="arch-label">02 · 服务层</span>
+            <div class="arch-tags"><span>API 网关 / 鉴权</span><span>酒款目录与匹配</span><span>品鉴档案</span><span>社交与共饮房间</span><span>寻宝规则引擎</span><span>内容审核</span></div>
+          </div>
+          <div class="arch-connector"><i></i><span>客观酒款 · 主观记忆 · 关系与成就，分开建模</span><i></i></div>
+          <div class="arch-layer">
+            <span class="arch-label">03 · 数据与 AI</span>
+            <div class="arch-tags"><span>PostgreSQL</span><span>对象存储 + CDN</span><span>多模态识别 / OCR</span><span>向量与关键词检索</span><span>任务队列</span></div>
+          </div>
+          <div class="arch-note">
+            <span class="arch-note-icon"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+            <p><b>识别只做候选，不替用户下结论。</b>视觉与 OCR 提取字段 → 匹配酒款目录 → 返回 Top 3 与置信度 → 用户确认或修正。纠正结果回流测试集，成为目录的数据飞轮。</p>
+          </div>
+          <div class="arch-privacy">
+            <span><svg class="icon"><use href="#i-lock"/></svg>默认私密</span>
+            <span><svg class="icon"><use href="#i-lock"/></svg>分享前可模糊地点</span>
+            <span><svg class="icon"><use href="#i-lock"/></svg>分享图去除 EXIF</span>
+            <span><svg class="icon"><use href="#i-lock"/></svg>支持导出与注销</span>
+          </div>
+        </div>
+
+        <div class="roadmap">
+          <div class="road-item">
+            <div class="road-marker"><span>0</span><i></i></div>
+            <div class="road-body">
+              <span class="road-phase">PHASE 0 · 先验证风险</span>
+              <h3>识别到底够不够省事？</h3>
+              <p>收集 100–300 张真实酒标，覆盖中文背标、外语正标、暗光与不同角度；先测候选命中率、确认耗时和失败原因，再决定模型与目录方案。</p>
+            </div>
+          </div>
+          <div class="road-item">
+            <div class="road-marker"><span>1</span><i></i></div>
+            <div class="road-body">
+              <span class="road-phase">MVP · 把记录闭环跑通</span>
+              <h3>拍得下、存得住、愿意回来。</h3>
+              <ul class="road-list">
+                <li>登录与云同步、离线保存</li>
+                <li>拍照识别、候选确认与手动补充</li>
+                <li>快速品鉴笔记与私人酒窖</li>
+                <li>藏宝卡分享与基础邮戳</li>
+              </ul>
+              <p class="road-note">估时 6–8 周，取决于团队规模与识别方案。</p>
+            </div>
+          </div>
+          <div class="road-item">
+            <div class="road-marker"><span>2</span><i></i></div>
+            <div class="road-body">
+              <span class="road-phase">PHASE 2 · 让朋友入场</span>
+              <h3>从一个人的手帐，变成一群人的发现。</h3>
+              <p>好友、共饮酒局、盲猜卡、探索任务、徽章与想喝清单。先做熟人分享，公开广场等内容审核能力成熟后再考虑。</p>
+            </div>
+          </div>
+          <div class="road-item">
+            <div class="road-marker"><span>3</span></div>
+            <div class="road-body">
+              <span class="road-phase">PHASE 3 · 让探索发生</span>
+              <h3>把一次品鉴，接回更大的世界。</h3>
+              <p>公开精选、个性化推荐、酒庄与品鉴活动合作、会员增值服务。商业化不应影响记录的真实性与中立性。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-band">
+        <div class="north-star"><span class="metric-label">NORTH STAR · 北极星指标</span><strong>每周新增或回看的“宝藏记录”数</strong><p>它同时衡量记录、收藏与回访，而不是把用户推着多喝。</p></div>
+        <div class="metric-guards">
+          <span class="metric-label">GUARDRAILS · 护栏指标</span>
+          <div class="guard-chips"><span>首次记录目标 &lt; 60 秒</span><span>识别 Top 3 命中率</span><span>次周留存</span><span>藏宝卡分享率</span><span>识别纠正率</span><span>举报处理时效</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="closing">
+    <div class="wrap closing-inner">
+      <div>
+        <p class="eyebrow">ONE LAST SIP</p>
+        <h2>先让一个人，<br>愿意存下<span class="gold">第二瓶</span>。</h2>
+        <p>私人价值站稳之后，分享和寻宝才会自然发生。</p>
+      </div>
+      <a class="btn-gold" href="#prototype">回到原型，再走一遍 <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="wrap closing-art" aria-hidden="true">
+      <span class="ca-line"></span><span class="ca-word">SIP</span><span class="ca-dot"></span><span class="ca-word">&amp;</span><span class="ca-dot"></span><span class="ca-word">SEEK</span><span class="ca-line"></span>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="brand brand-footer"><span class="brand-seal" aria-hidden="true">M</span><span class="brand-text">My Cellar<small>PRIVATE WINE JOURNAL</small></span></div>
+    <p>产品蓝图与可交互原型 · v0.1 · 2026.12</p>
+    <p>概念原型，所有酒款、人物与酒标均为虚构设计。</p>
+  </div>
+</footer>
+
+<script>/*__JS__*/</script>
+</body>
+</html>

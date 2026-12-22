@@ -1,0 +1,12 @@
+# Local browser test profiles and proofing screenshots
+.edge-profile*/
+_shots/
+
+# Logs and OS noise
+*.log
+.DS_Store
+Thumbs.db
+
+# Local dependencies (the prototype itself has none)
+node_modules/
+__pycache__/

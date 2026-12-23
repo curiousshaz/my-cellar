@@ -25,6 +25,8 @@
     {id: 'red', label: '红葡萄酒'},
     {id: 'white', label: '白葡萄酒'},
     {id: 'sparkling', label: '起泡酒'},
+    {id: 'champagne', label: '香槟'},
+    {id: 'orange', label: '橙酒'},
     {id: 'rose', label: '桃红葡萄酒'},
     {id: 'sweet', label: '甜酒'},
     {id: 'fortified', label: '加强酒'},
@@ -35,6 +37,8 @@
     red:      {a: '#5B2537', b: '#28101B', foil: '#C5A05C', label: '#F1E1C6', ink: '#4B1C25', accent: '#8D3644'},
     white:    {a: '#62734D', b: '#2B3A24', foil: '#D6BF8C', label: '#F4EDDA', ink: '#35452F', accent: '#8C9B6C'},
     sparkling:{a: '#2B4E43', b: '#10231E', foil: '#E1BC70', label: '#F4E9D2', ink: '#1D2B2D', accent: '#B68B3F'},
+    champagne:{a: '#92814C', b: '#3C321B', foil: '#F0D591', label: '#FBF2D8', ink: '#4C3B1E', accent: '#C4A45B'},
+    orange:{a: '#B66B2F', b: '#53240F', foil: '#D7A860', label: '#F7E8D0', ink: '#542A14', accent: '#BF6A2A'},
     rose:     {a: '#B96C76', b: '#5A2A39', foil: '#D6B97B', label: '#F7E8DE', ink: '#5A2632', accent: '#B35D70'},
     sweet:    {a: '#8A6A39', b: '#3A2D16', foil: '#E0C078', label: '#F6EBD2', ink: '#553E1F', accent: '#B38B3D'},
     fortified:{a: '#5A3423', b: '#23120C', foil: '#C59D5E', label: '#EDD9BC', ink: '#4D2118', accent: '#9C512B'},
@@ -45,6 +49,8 @@
     {id: 'red', label: '红葡萄酒'},
     {id: 'white', label: '白葡萄酒'},
     {id: 'sparkling', label: '起泡酒'},
+    {id: 'champagne', label: '香槟'},
+    {id: 'orange', label: '橙酒'},
     {id: 'other', label: '其他'}
   ];
   const OCCASIONS = ['独酌', '家宴', '朋友聚餐', '约会', '餐厅探店', '庆祝', '旅行', '酒局', '其他'];
@@ -201,7 +207,7 @@
       {id: 'grapes', icon: '味', title: '风味猎手', desc: '五种不同葡萄', on: grapes >= 5},
       {id: 'diary', icon: '记', title: '杯中日记', desc: '五条品鉴短句', on: entries.filter((e) => e.note).length >= 5},
       {id: 'pairing', icon: '宴', title: '餐桌导演', desc: '五次配餐记录', on: entries.filter((e) => e.pairing).length >= 5},
-      {id: 'bubbles', icon: '泡', title: '气泡爱好者', desc: '三瓶起泡酒', on: entries.filter((e) => e.wineType === 'sparkling').length >= 3},
+      {id: 'bubbles', icon: '泡', title: '气泡爱好者', desc: '三瓶起泡酒或香槟', on: entries.filter((e) => ['sparkling', 'champagne'].includes(e.wineType)).length >= 3},
       {id: 'world', icon: '界', title: '世界酒客', desc: '探索五个国家', on: countries >= 5}
     ];
   }
@@ -404,7 +410,7 @@
     let arr = sortedEntries();
     if (state.filter !== 'all') {
       arr = arr.filter((e) => state.filter === 'other'
-        ? !['red', 'white', 'sparkling'].includes(e.wineType)
+        ? !['red', 'white', 'sparkling', 'champagne', 'orange'].includes(e.wineType)
         : e.wineType === state.filter);
     }
     const q = norm(state.search).toLocaleLowerCase();
@@ -680,7 +686,7 @@
       {key: 'body', label: '酒体', opts: ['轻', '中', '满']}
     ]
   };
-  const tasteScheme = (type) => (type === 'red' || type === 'fortified') ? TASTE_SCHEMES.red : TASTE_SCHEMES.white;
+  const tasteScheme = (type) => ['red', 'fortified', 'orange'].includes(type) ? TASTE_SCHEMES.red : TASTE_SCHEMES.white;
   function starsText(rating) {
     if (!rating) return '<span class="unrated-detail">还没有打分</span>';
     const pct = clamp(Number(rating) / 5 * 100, 0, 100);

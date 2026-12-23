@@ -25,11 +25,11 @@ CN, CNB, SERIF, EN = "C:/Windows/Fonts/msyh.ttc", "C:/Windows/Fonts/msyhbd.ttc",
 d.line((28, 38, 66, 38), fill=GOLD, width=2)
 d.text((78, 26), "MY CELLAR  ·  STANDALONE APP", font=font(EN, 15), fill=GOLD)
 d.text((28, 50), "不是展示页，是一本真正能用的私人酒窖", font=font(SERIF, 38), fill=CREAM)
-d.text((W - 30, 62), "真实拍照 · 本地存储 · 海报导出 · 盲猜链接 · 备份恢复", font=font(CN, 15), fill=MUTED, anchor="ra")
+d.text((W - 30, 62), "拖拽取景 · 本机 OCR 预填 · 海报导出 · 盲猜链接 · 备份恢复", font=font(CN, 15), fill=MUTED, anchor="ra")
 
 FRAMES = [
     ("30-clean-home.png", "01", "我的酒窖", "真实照片、回退封面与搜索筛选"),
-    ("33-clean-editor.png", "02", "记下这一瓶", "酒标照片、风味笔记与品鉴现场"),
+    ("33-clean-editor.png", "02", "记下这一瓶", "拖拽取景、本机 OCR 预填，保留手改"),
     ("31-clean-passport.png", "03", "风土护照", "从真实记录自动累积邮戳、图鉴与徽章"),
     ("14-share-card.png", "04", "藏宝卡", "1080×1440 真实导出，可隐藏价格与位置"),
 ]

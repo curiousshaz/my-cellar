@@ -24,6 +24,13 @@ const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (p === '/') p = '/app.html';
     if (p === '/favicon.ico') { res.writeHead(204); res.end(); return; }
+    if (p.startsWith('/__test/')) {
+      const asset = path.join(work, path.basename(p));
+      if (!fs.existsSync(asset)) { res.writeHead(404); res.end('Not found'); return; }
+      res.writeHead(200, {'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store'});
+      fs.createReadStream(asset).pipe(res);
+      return;
+    }
     const fp = path.normalize(path.join(root, p));
     if (!fp.startsWith(root + path.sep) || !fs.existsSync(fp)) { res.writeHead(404); res.end('Not found'); return; }
     res.writeHead(200, {'Content-Type': mime[path.extname(fp)] || 'application/octet-stream', 'Cache-Control': 'no-store'});
@@ -481,7 +488,75 @@ try {
   await sleep(220);
   await shot('45-new-types-cellar.png');
 
-  console.log('\n[11] Errors');
+  console.log('\n[11] Drag-and-drop photo, framing, real OCR prefill');
+  await click('[data-tab="profile"]');
+  await sleep(250);
+  await click('[data-action="clear-data"]');
+  await waitFor(`!!document.querySelector('#screen-cellar.active .empty-card')`, 4000, 'cellar cleared for OCR test');
+  await click('#addBtn');
+  await waitFor(`document.querySelector('#editorOverlay').classList.contains('open')`, 3000, 'editor opens for OCR test');
+  const dropState = await ev(`(async()=>{ const blob=await (await fetch('/__test/wine1.jpg')).blob(); const file=new File([blob],'wine1.jpg',{type:'image/jpeg'}); const dt=new DataTransfer(); dt.items.add(file); const ov=document.querySelector('#editorOverlay'); ov.dispatchEvent(new DragEvent('dragover',{bubbles:true,cancelable:true,dataTransfer:dt})); const dragging=ov.classList.contains('is-dragging'); ov.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt})); return {dragging, types:[...dt.types], files:dt.files.length}; })()`);
+  console.log(' drop state:', JSON.stringify(dropState));
+  assert(dropState.dragging && dropState.types.includes('Files') && dropState.files === 1, 'dragging a real image file over the editor shows the drop veil');
+  await waitFor(`!!document.querySelector('#editorOverlay .photo-preview img') && document.querySelector('#editorOverlay .photo-preview img').naturalWidth > 0 && !document.querySelector('#editorOverlay').classList.contains('is-dragging')`, 8000, 'dropped photo becomes preview');
+  assert(await ev(`document.querySelector('.photo-drop') === null`), 'drop upload replaces the empty drop zone with the framed photo');
+  await waitFor(`document.querySelector('#ocrPanel')?.dataset.ocrStatus === 'done'`, 120000, 'local OCR completes');
+  const ocrPrefill = await ev(`({name:document.querySelector('#editorOverlay [data-field="name"]').value, maker:document.querySelector('#editorOverlay [data-field="maker"]').value, vintage:document.querySelector('#editorOverlay [data-field="vintage"]').value, grape:document.querySelector('#editorOverlay [data-field="grape"]').value, region:document.querySelector('#editorOverlay [data-field="region"]').value, country:document.querySelector('#editorOverlay [data-field="country"]').value, type:document.querySelector('#editorOverlay .type-chip.on')?.textContent, highlighted:[...document.querySelectorAll('#editorOverlay .ocr-filled')].map(e=>e.dataset.field), ocrText:document.querySelector('#ocrPanel').innerText})`);
+  console.log(' OCR prefill:', JSON.stringify(ocrPrefill));
+  assert(/Clos|Secrets/i.test(ocrPrefill.name) && ocrPrefill.vintage === '2019', 'OCR pre-fills wine name and vintage from the real label image');
+  assert(ocrPrefill.grape.includes('黑皮诺') && ocrPrefill.region === '勃艮第' && ocrPrefill.country === '法国', 'OCR maps grape, region and country from the label text');
+  assert(ocrPrefill.type === '红葡萄酒' && ocrPrefill.highlighted.includes('name') && ocrPrefill.highlighted.includes('grape'), 'OCR infers wine type and marks pre-filled fields as drafts');
+  assert(/DOMAINE|SECRETS/i.test(ocrPrefill.maker), 'OCR also picks up the producer from the label');
+  await shot('50-ocr-prefill.png');
+
+  await setEditorField('name', 'Clos des Secrets · 手工修订');
+  assert(await ev(`!document.querySelector('#editorOverlay [data-field="name"]').classList.contains('ocr-filled') && document.querySelector('#editorOverlay [data-field="name"]').value === 'Clos des Secrets · 手工修订'`), 'OCR prefill remains editable; manual edit clears the draft highlight');
+  await ev(`(() => { const z=document.querySelector('#photoZoom'); z.value='160'; z.dispatchEvent(new Event('input',{bubbles:true})); })()`);
+  await sleep(200);
+  const beforeDrag = await ev(`document.querySelector('#photoStage img').style.cssText`);
+  const rect = await ev(`(() => { const r=document.querySelector('#photoStage').getBoundingClientRect(); return {x:r.x,y:r.y,w:r.width,h:r.height}; })()`);
+  const cx = Math.round(rect.x + rect.w / 2), cy = Math.round(rect.y + rect.h / 2);
+  await send('Input.dispatchMouseEvent', {type:'mouseMoved', x:cx, y:cy});
+  await send('Input.dispatchMouseEvent', {type:'mousePressed', x:cx, y:cy, button:'left', buttons:1, clickCount:1});
+  for (const step of [1, 2, 3, 4]) await send('Input.dispatchMouseEvent', {type:'mouseMoved', x:cx + step * 18, y:cy + step * 9, button:'left', buttons:1});
+  await send('Input.dispatchMouseEvent', {type:'mouseReleased', x:cx + 72, y:cy + 36, button:'left', buttons:0, clickCount:1});
+  await sleep(300);
+  const afterDrag = await ev(`({css:document.querySelector('#photoStage img').style.cssText, zoomLabel:document.querySelector('#photoZoomLabel').textContent})`);
+  console.log(' drag style before:', beforeDrag);
+  console.log(' drag style after :', afterDrag.css);
+  assert(beforeDrag !== afterDrag.css && /scale\(1\.6/.test(afterDrag.css) && afterDrag.zoomLabel === '160%', 'dragging and zooming the photo updates the crop live');
+  await shot('51-photo-framed.png');
+
+  await click('#ocrPanel [data-action="ocr-run"]');
+  await waitFor(`document.querySelector('#ocrPanel')?.dataset.ocrStatus === 'done'`, 90000, 're-running OCR with adjusted framing');
+  await sleep(200);
+  assert(await ev(`document.querySelector('#editorOverlay [data-field="name"]').value === 'Clos des Secrets · 手工修订'`), 're-running OCR after adjusting the frame never overwrites a manual edit');
+  await click('#editorOverlay [data-action="save-entry"]');
+  await waitFor(`!document.querySelector('#editorOverlay').classList.contains('open')`, 5000, 'OCR-assisted entry saved');
+  await sleep(250);
+  const ocrSaved = await ev(`JSON.parse(localStorage.getItem('my-cellar-app-v1')).entries.find(e=>e.name==='Clos des Secrets · 手工修订')`);
+  console.log(' saved OCR entry:', JSON.stringify({name:ocrSaved?.name, vintage:ocrSaved?.vintage, grape:ocrSaved?.grape, region:ocrSaved?.region, country:ocrSaved?.country, wineType:ocrSaved?.wineType, photoView:ocrSaved?.photoView}));
+  assert(!!ocrSaved && ocrSaved.photoView.zoom === 1.6 && (ocrSaved.photoView.x !== 0.5 || ocrSaved.photoView.y !== 0.5), 'photo framing is saved with the entry');
+  assert(ocrSaved.vintage === '2019' && ocrSaved.grape === '黑皮诺' && ocrSaved.region === '勃艮第' && ocrSaved.wineType === 'red', 'corrected OCR prefill values persist');
+  const cardStyle = await ev(`document.querySelector('#screen-cellar .tc-art img')?.style.cssText || ''`);
+  assert(/scale\(1\.6/.test(cardStyle), 'the saved crop is applied to the cellar card photo');
+  await openCardByName('Clos des Secrets · 手工修订');
+  await waitFor(`document.querySelector('#detailOverlay').classList.contains('open')`, 3000, 'framed entry detail opens');
+  const detailStyle = await ev(`document.querySelector('.detail-visual img')?.style.cssText || ''`);
+  assert(/scale\(1\.6/.test(detailStyle), 'the saved crop is applied to the detail photo too');
+  await shot('52-photo-detail.png');
+  await click('#detailOverlay [data-action="share-entry"]');
+  await waitFor(`document.querySelector('#shareOverlay').classList.contains('open') && !!document.querySelector('#posterPreview') && !document.querySelector('#posterPreview').hidden && document.querySelector('#posterPreview').naturalWidth === 1080`, 9000, 'poster generated from framed photo');
+  const framedPoster = await ev(`document.querySelector('#posterPreview').src`);
+  fs.writeFileSync(path.join(shots, '53-framed-poster.jpg'), Buffer.from(framedPoster.split(',')[1], 'base64'));
+  assert(framedPoster.startsWith('data:image/jpeg;base64,'), 'the framed photo renders into the share poster');
+  await shot('54-framed-poster-overlay.png');
+  await click('#shareOverlay [data-action="close-share"]');
+  await sleep(180);
+  await click('#detailOverlay [data-action="close-detail"]');
+  await sleep(200);
+
+  console.log('\n[12] Errors');
   if (errors.length) console.log(errors.join('\n'));
   assert(errors.length === 0, 'no uncaught JS / console errors during real-use flow');
   console.log('\nALL APP CHECKS PASSED');

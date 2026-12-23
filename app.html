@@ -450,7 +450,7 @@ a{color:inherit;}
 /* ---------- Editor ---------- */
 .editor-overlay{z-index:160;overflow:hidden;background:#F9F1E4;}
 .editor-overlay.open{display:flex;flex-direction:column;animation:overlayIn .2s ease both;}
-.editor-page{display:flex;flex-direction:column;height:100%;min-height:0;background:radial-gradient(ellipse at 85% 2%,rgba(214,173,111,.12),transparent 30%),#FAF3E7;}
+.editor-page{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;background:radial-gradient(ellipse at 85% 2%,rgba(214,173,111,.12),transparent 30%),#FAF3E7;}
 .editor-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 11px;}
 .editor-head .oh-title small{color:#A27A49;}
 .editor-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:3px 18px 18px;scrollbar-width:none;}
@@ -484,13 +484,41 @@ a{color:inherit;}
 .photo-drop b{font-size:11px;color:#5C3C33;}
 .photo-drop small{font-size:8.5px;line-height:1.6;color:#A18B7D;}
 .photo-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;}
-.photo-preview{position:relative;overflow:hidden;aspect-ratio:16 / 9.4;border-radius:15px;background:#2B151B;box-shadow:0 8px 16px rgba(48,24,17,.14);}
-.photo-preview img{display:block;width:100%;height:100%;object-fit:cover;}
-.photo-badge{position:absolute;left:10px;top:10px;padding:3px 7px;border-radius:999px;background:rgba(20,12,11,.45);color:#FFF1DB;font-size:8px;line-height:1.45;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+.photo-preview{position:relative;overflow:hidden;aspect-ratio:16 / 9.4;border-radius:15px;background:#2B151B;box-shadow:0 8px 16px rgba(48,24,17,.14);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;}
+.photo-preview.dragging{cursor:grabbing;}
+.photo-preview img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform;}
+.photo-badge{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;background:rgba(20,12,11,.45);color:#FFF1DB;font-size:8px;line-height:1.45;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}
+.photo-badge .icon{font-size:11px;}
+.photo-controls{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.zoom-control{display:flex;align-items:center;gap:7px;flex:1;min-width:0;font-size:9px;color:#806457;font-weight:700;}
+.zoom-control input[type=range]{flex:1;min-width:0;height:18px;accent-color:#7A3145;}
+.zoom-control b{flex:none;min-width:35px;text-align:right;font-size:8.5px;color:#8B6A50;font-weight:700;font-variant-numeric:tabular-nums;}
 .btn-photo{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid rgba(84,49,38,.16);background:#FFFBF4;color:#6B4A3B;font-size:9.5px;font-weight:700;line-height:1.4;}
 .btn-photo .icon{font-size:13px;}
 .btn-photo:hover{background:#FFF3E2;}
 .btn-photo.remove{color:#9A4C48;}
+.btn-photo.reset{padding:6px 9px;font-size:8.5px;}
+.ocr-panel{margin-top:10px;padding:10px 11px;border-radius:13px;background:linear-gradient(135deg,#FFF9EC,#F9EEDC);border:1px solid rgba(174,132,77,.22);}
+.ocr-top{display:flex;align-items:center;gap:7px;font-size:9.5px;color:#5F4130;}
+.ocr-top b{flex:1;font-weight:700;line-height:1.45;}
+.ocr-pct{flex:none;font-size:8px;font-weight:700;color:#A27A49;font-variant-numeric:tabular-nums;}
+.ocr-spark{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#F3E2BF;color:#8D5D2B;}
+.ocr-spark .icon{font-size:12px;}
+.ocr-run,.ocr-retry{flex:none;white-space:nowrap;border:1px solid rgba(95,60,38,.18);border-radius:999px;padding:5px 10px;background:#FFFCF4;color:#75452E;font-size:8.5px;font-weight:700;line-height:1.4;}
+.ocr-run .icon{font-size:11px;vertical-align:-1px;}
+.ocr-retry{background:transparent;}
+.ocr-bar{height:5px;margin-top:8px;border-radius:99px;overflow:hidden;background:rgba(90,52,30,.1);}
+.ocr-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#B1803F,#D9B36F);transition:width .25s ease;}
+.ocr-note{margin:7px 0 0;font-size:8.3px;line-height:1.7;color:#8D7465;}
+.ocr-result{margin:7px 0 0;font-size:8.8px;line-height:1.8;color:#6B4C3D;}
+.ocr-result span{display:inline-block;margin:2px 3px 2px 0;padding:1px 7px;border-radius:999px;background:#4C1B2B;color:#F1D6A2;font-size:8px;}
+.ocr-raw{margin-top:6px;font-size:8px;line-height:1.6;color:#8D7465;}
+.ocr-raw summary{cursor:pointer;font-weight:700;}
+.ocr-raw pre{max-height:90px;overflow:auto;margin:5px 0 0;padding:6px;border-radius:7px;background:rgba(255,255,255,.5);color:#7A6152;white-space:pre-wrap;word-break:break-word;font:8px/1.6 Consolas,monospace;}
+.input.ocr-filled{background:#FFF6DC !important;border-color:rgba(182,137,64,.55) !important;box-shadow:0 0 0 2px rgba(216,173,93,.15);}
+.drop-veil{display:none;position:absolute;inset:0;z-index:40;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;background:rgba(39,16,23,.82);color:#F2D9AD;font-family:var(--serif);font-size:18px;letter-spacing:.04em;line-height:1.6;text-align:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none;}
+.drop-veil .icon{font-size:30px;color:#EACD9A;}
+.editor-overlay.is-dragging .drop-veil{display:flex;}
 .type-chips{display:flex;flex-wrap:wrap;gap:6px;}
 .type-chip{border:1px solid rgba(86,51,39,.15);background:#FFFDF8;color:#765849;border-radius:999px;padding:5px 10px;font-size:9.5px;line-height:1.45;transition:all .18s;}
 .type-chip.on{background:#4C1B2B;border-color:#4C1B2B;color:#F3D7A4;font-weight:700;box-shadow:0 5px 10px rgba(63,25,35,.15);}
@@ -751,6 +779,243 @@ a{color:inherit;}
   ];
   const STAMP_COLORS = ['#8B3A4A', '#526748', '#955035', '#6A5B7A', '#A24A31', '#427B72', '#7B6036', '#8A6F3D', '#6E4E64', '#496B62'];
 
+  /* ---------- optional local OCR (label → prefilled draft) ---------- */
+  const OCR_SCRIPT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+  const OCR_LANG_PATH = 'https://tessdata.projectnaptha.com/4.0.0_fast';
+  const OCR_FIELD_LABELS = {name: '酒款名称', maker: '酒庄', vintage: '年份', wineType: '类型', grape: '葡萄', region: '产区', country: '国家', abv: '酒精度'};
+  const OCR_VIEW_ASPECT = 16 / 9.4;
+
+  function foldOcr(value) {
+    return String(value || '')
+      .replace(/[Œœ]/g, 'OE').replace(/[Ææ]/g, 'AE').replace(/ß/g, 'SS')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toUpperCase().replace(/[’'`]/g, "'").replace(/[-–—−]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function ocrTermRegex(term) {
+    const folded = foldOcr(term);
+    if (!folded) return null;
+    const escaped = folded.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+    if (/[\u3400-\u9fff]/.test(folded)) return new RegExp(escaped);
+    return new RegExp('(?:^|[^A-Z0-9])' + escaped + '(?=$|[^A-Z0-9])');
+  }
+  function ocrDict(label, terms, extra = {}) {
+    return {label, ...extra, regexes: terms.map(ocrTermRegex).filter(Boolean)};
+  }
+  const OCR_GRAPES = [
+    ocrDict('黑皮诺', ['Pinot Noir', '黑皮诺'], {kind: 'red'}),
+    ocrDict('品丽珠', ['Cabernet Franc', '品丽珠'], {kind: 'red'}),
+    ocrDict('赤霞珠', ['Cabernet Sauvignon', '赤霞珠'], {kind: 'red'}),
+    ocrDict('梅洛', ['Merlot', '梅洛'], {kind: 'red'}),
+    ocrDict('西拉', ['Syrah', 'Shiraz', '西拉'], {kind: 'red'}),
+    ocrDict('歌海娜', ['Grenache', 'Garnacha', '歌海娜'], {kind: 'red'}),
+    ocrDict('丹魄', ['Tempranillo', '丹魄'], {kind: 'red'}),
+    ocrDict('桑娇维塞', ['Sangiovese', '桑娇维塞'], {kind: 'red'}),
+    ocrDict('内比奥罗', ['Nebbiolo', '内比奥罗'], {kind: 'red'}),
+    ocrDict('马尔贝克', ['Malbec', '马尔贝克'], {kind: 'red'}),
+    ocrDict('佳美', ['Gamay', '佳美'], {kind: 'red'}),
+    ocrDict('佳丽酿', ['Carignan', 'Carinena', '佳丽酿'], {kind: 'red'}),
+    ocrDict('慕合怀特', ['Mourvedre', 'Monastrell', '慕合怀特'], {kind: 'red'}),
+    ocrDict('小维多', ['Petit Verdot', '小维多'], {kind: 'red'}),
+    ocrDict('长相思', ['Sauvignon Blanc', '长相思'], {kind: 'white'}),
+    ocrDict('霞多丽', ['Chardonnay', '霞多丽'], {kind: 'white'}),
+    ocrDict('雷司令', ['Riesling', '雷司令'], {kind: 'white'}),
+    ocrDict('白诗南', ['Chenin Blanc', 'Chenin', '白诗南'], {kind: 'white'}),
+    ocrDict('赛美蓉', ['Semillon', '赛美蓉'], {kind: 'white'}),
+    ocrDict('维蒙蒂诺', ['Vermentino', '维蒙蒂诺'], {kind: 'white'}),
+    ocrDict('灰皮诺', ['Pinot Gris', 'Pinot Grigio', '灰皮诺'], {kind: 'white'}),
+    ocrDict('白皮诺', ['Pinot Blanc', '白皮诺'], {kind: 'white'}),
+    ocrDict('琼瑶浆', ['Gewurztraminer', '琼瑶浆'], {kind: 'white'}),
+    ocrDict('麝香', ['Muscat', 'Moscato', '麝香'], {kind: 'white'}),
+    ocrDict('维欧尼', ['Viognier', '维欧尼'], {kind: 'white'}),
+    ocrDict('阿尔巴利诺', ['Albarino', '阿尔巴利诺'], {kind: 'white'}),
+    ocrDict('绿维特利纳', ['Gruner Veltliner', '绿维特利纳'], {kind: 'white'})
+  ];
+  const OCR_REGIONS = [
+    ocrDict('香槟', ['Champagne', '香槟'], {country: '法国'}),
+    ocrDict('勃艮第', ['Bourgogne', 'Burgundy', '勃艮第'], {country: '法国'}),
+    ocrDict('波尔多', ['Bordeaux', '波尔多'], {country: '法国'}),
+    ocrDict('卢瓦尔河谷', ['Loire', 'Sancerre', 'Vouvray', 'Chinon', 'Muscadet', 'Bourgueil', 'Anjou', 'Touraine', 'Pouilly Fume', '卢瓦尔'], {country: '法国'}),
+    ocrDict('罗讷河谷', ['Rhone', 'Cotes du Rhone', 'Chateauneuf du Pape', 'Hermitage', 'Cote Rotie', 'Crozes Hermitage', '罗讷'], {country: '法国'}),
+    ocrDict('阿尔萨斯', ['Alsace', '阿尔萨斯'], {country: '法国'}),
+    ocrDict('普罗旺斯', ['Provence', 'Bandol', '普罗旺斯'], {country: '法国'}),
+    ocrDict('朗格多克', ['Languedoc', 'Corbieres', 'Minervois', 'Pic Saint Loup', '朗格多克'], {country: '法国'}),
+    ocrDict('博若莱', ['Beaujolais', '博若莱'], {country: '法国'}),
+    ocrDict('汝拉', ['Jura', '汝拉'], {country: '法国'}),
+    ocrDict('萨瓦', ['Savoie', '萨瓦'], {country: '法国'}),
+    ocrDict('里奥哈', ['Rioja', '里奥哈'], {country: '西班牙'}),
+    ocrDict('普里奥拉托', ['Priorat', '普里奥拉托'], {country: '西班牙'}),
+    ocrDict('杜罗河', ['Douro', '杜罗河'], {country: '葡萄牙'}),
+    ocrDict('皮埃蒙特', ['Piemonte', 'Piedmont', 'Barolo', 'Barbaresco', 'Langhe', 'Asti', '皮埃蒙特'], {country: '意大利'}),
+    ocrDict('托斯卡纳', ['Toscana', 'Tuscany', 'Chianti', 'Brunello', 'Montalcino', 'Montepulciano', '托斯卡纳'], {country: '意大利'}),
+    ocrDict('威尼托', ['Veneto', 'Valpolicella', 'Amarone', 'Soave', 'Prosecco', '威尼托'], {country: '意大利'}),
+    ocrDict('西西里', ['Sicilia', 'Sicily', 'Etna', '西西里'], {country: '意大利'}),
+    ocrDict('纳帕谷', ['Napa Valley', 'Napa', '纳帕谷', '纳帕'], {country: '美国'}),
+    ocrDict('索诺玛', ['Sonoma', '索诺玛'], {country: '美国'}),
+    ocrDict('门多萨', ['Mendoza', '门多萨'], {country: '阿根廷'}),
+    ocrDict('巴罗萨谷', ['Barossa', '巴罗萨'], {country: '澳大利亚'}),
+    ocrDict('玛格丽特河', ['Margaret River', '玛格丽特河'], {country: '澳大利亚'}),
+    ocrDict('摩泽尔', ['Mosel', 'Mosel Saar Ruwer', '摩泽尔'], {country: '德国'}),
+    ocrDict('莱茵高', ['Rheingau', '莱茵高'], {country: '德国'}),
+    ocrDict('马尔堡', ['Marlborough', '马尔堡'], {country: '新西兰'}),
+    ocrDict('中奥塔哥', ['Central Otago', '中奥塔哥'], {country: '新西兰'}),
+    ocrDict('宁夏', ['Ningxia', '宁夏'], {country: '中国'}),
+    ocrDict('云南香格里拉', ['Shangri La', '香格里拉'], {country: '中国'}),
+    ocrDict('托卡伊', ['Tokaji', 'Tokaj', '托卡伊'], {country: '匈牙利'})
+  ];
+  const OCR_COUNTRIES = [
+    ocrDict('法国', ['France', 'French', 'Francais', 'Francaise', '法国']),
+    ocrDict('意大利', ['Italia', 'Italy', 'Italiano', '意大利']),
+    ocrDict('西班牙', ['Espana', 'Spain', 'Espanol', '西班牙']),
+    ocrDict('葡萄牙', ['Portugal', 'Portugues', '葡萄牙']),
+    ocrDict('德国', ['Deutschland', 'Germany', 'German', '德国']),
+    ocrDict('奥地利', ['Osterreich', 'Austria', '奥地利']),
+    ocrDict('希腊', ['Greece', 'Griechenland', '希腊']),
+    ocrDict('匈牙利', ['Hungary', '匈牙利']),
+    ocrDict('美国', ['United States', 'United States of America', 'USA', 'California', '美国']),
+    ocrDict('智利', ['Chile', '智利']),
+    ocrDict('阿根廷', ['Argentina', '阿根廷']),
+    ocrDict('澳大利亚', ['Australia', 'Australian', '澳大利亚']),
+    ocrDict('新西兰', ['New Zealand', '新西兰']),
+    ocrDict('南非', ['South Africa', '南非']),
+    ocrDict('中国', ['China', 'Chine', '中国']),
+    ocrDict('黎巴嫩', ['Lebanon', 'Liban', '黎巴嫩'])
+  ];
+  const OCR_ALL_TERMS = [...OCR_GRAPES, ...OCR_REGIONS, ...OCR_COUNTRIES];
+  const OCR_MAKER_RE = /\b(?:DOMAINE|CHATEAU|MAISON|BODEGA|BODEGAS|CELLER|CANTINA|TENUTA|WEINGUT|WINZER|VINEYARD|VINEYARDS|WINERY|WINES?|ESTATE|ESTATES|CELLARS?|VIGNOBLES?|FAMILLE|FAMILY|PROPRIETE|HERITAGE)\b|酒庄|酒业|庄园|酒厂|酿酒|有限公司|葡萄酒庄/;
+  const OCR_DISCLAIMER_RE = /\b(?:MIS EN BOUTEILLE|MIS EN BOUTEILLES|PRODUIT DE|PRODUCE OF|APPELLATION|GRAND VIN|VIN DE FRANCE|VIN DE PAYS|CONTAINS? SULFITES?|CONTIENT DES SULFITES?|CONTIENT|CONTIENE|GOVERNMENT WARNING|CONSUMER|ALCOHOLIC BEVERAGES?|SERVE AT|SERVIR A|CONSERVER|BEST BEFORE)\b/;
+
+  function ocrHits(folded, dict) {
+    const hits = [];
+    for (const item of dict) {
+      for (const re of item.regexes) {
+        const m = re.exec(folded);
+        if (m) { hits.push({item, index: m.index}); break; }
+      }
+    }
+    return hits.sort((a, b) => a.index - b.index || b.item.label.length - a.item.label.length);
+  }
+  function inferOcrWineType(folded, grapeHits) {
+    if (/\bCHAMPAGNE\b|香槟/.test(folded)) return 'champagne';
+    if (/\b(?:SPARKLING|CREMANT|PROSECCO|CAVA|FRANCIACORTA|PETILLANT|BRUT|MOUSSEUX|METODO CLASSICO)\b|起泡|气泡酒/.test(folded)) return 'sparkling';
+    if (/\b(?:ORANGE WINE|ORANGE MACERATION|SKIN CONTACT|SKIN MACERATION|MACERATED|RAMATO)\b|橙酒|橘酒/.test(folded)) return 'orange';
+    if (/\b(?:ROSE|ROSATO|ROSADO)\b|桃红/.test(folded)) return 'rose';
+    if (/\b(?:PORT|PORTO|SHERRY|JEREZ|MADEIRA|MARSALA|FORTIFIED)\b|加强酒/.test(folded)) return 'fortified';
+    if (/\b(?:SAUTERNES|SAUTERNE|TOKAJI|TOKAJ|EISWEIN|ICE WINE|BOTRYTIS|BEERENAUSLESE|TROCKENBEERENAUSLESE|MOELLEUX|DOLCE)\b|甜酒|甜白|贵腐/.test(folded)) return 'sweet';
+    if (grapeHits.some((h) => h.item.kind === 'red')) return 'red';
+    if (grapeHits.some((h) => h.item.kind === 'white')) return 'white';
+    if (/\b(?:ROUGE|RED WINE|VINO ROSSO|ROSSO|TINTO)\b|红葡萄酒|干红/.test(folded)) return 'red';
+    if (/\b(?:BLANC|WHITE WINE|VINO BIANCO|BIANCO|BLANCO)\b|白葡萄酒|干白/.test(folded)) return 'white';
+    return null;
+  }
+  function cleanOcrLine(text) {
+    return String(text || '').replace(/\s+/g, ' ').replace(/[|¦]/g, ' ').replace(/^[\s•·:;,.]+|[\s•·:;,]+$/g, '').trim();
+  }
+  function ocrLinesFromData(data) {
+    const lines = [];
+    const seen = new Set();
+    const push = (line) => {
+      if (!line || typeof line.text !== 'string') return;
+      const text = cleanOcrLine(line.text);
+      if (!text) return;
+      const b = line.bbox || {};
+      const y = Number.isFinite(Number(b.y0)) ? Number(b.y0) : 0;
+      const h = Math.max(1, (Number(b.y1) || y + 1) - y);
+      const conf = Number(line.confidence);
+      const key = text + '|' + Math.round(y);
+      if (seen.has(key)) return;
+      seen.add(key);
+      lines.push({text, conf: Number.isFinite(conf) ? conf : 0, h, y});
+    };
+    for (const block of (data.blocks || [])) {
+      for (const para of (block.paragraphs || [])) {
+        for (const line of (para.lines || [])) push(line);
+        if (!para.lines && para.text) push(para);
+      }
+      if (!block.paragraphs && block.text) push(block);
+    }
+    if (!lines.length) for (const line of (data.lines || [])) push(line);
+    if (!lines.length) {
+      for (const text of String(data.text || '').split(/\n+/)) {
+        if (text.trim()) lines.push({text: cleanOcrLine(text), conf: 0, h: 0, y: 0});
+      }
+    }
+    return lines.sort((a, b) => a.y - b.y);
+  }
+  function ocrResidual(folded) {
+    let f = ' ' + folded + ' ';
+    for (const item of OCR_ALL_TERMS) for (const re of item.regexes) f = f.replace(re, ' ');
+    f = f.replace(/\b(?:19|20)\d{2}\b/g, ' ').replace(/\bNV\b/g, ' ');
+    f = f.replace(/\b\d{1,2}(?:[.,]\d{1,2})?\s*%\s*(?:VOL\.?|ALC\.?|ALCOHOL)?\b/g, ' ');
+    f = f.replace(/\b\d+(?:[.,]\d+)?\s*(?:ML|CL|L)\b/g, ' ').replace(/\d+/g, ' ');
+    return f.replace(/[^A-Z\u3400-\u9fff]+/g, '');
+  }
+  function isOcrMetaLine(text) {
+    const folded = foldOcr(text);
+    if (!folded) return true;
+    if (OCR_DISCLAIMER_RE.test(folded)) return true;
+    if (!folded.replace(/[^A-Z\u3400-\u9fff]+/g, '')) return true;
+    return ocrResidual(folded).length < 3;
+  }
+  function joinOcrName(texts) {
+    let out = '';
+    for (const text of texts) {
+      const clean = cleanOcrLine(text);
+      if (!clean) continue;
+      if (!out) out = clean;
+      else if (/[-–—]$/.test(out)) out = out.replace(/[-–—]+$/, '') + clean;
+      else out += ' ' + clean;
+    }
+    return out.replace(/\s+/g, ' ').trim().slice(0, 100);
+  }
+  function parseLabelTextData(data) {
+    const rawText = String(data && data.text ? data.text : '').trim();
+    const folded = foldOcr(rawText);
+    const lines = ocrLinesFromData(data || {});
+    const fields = {};
+    const put = (key, value) => { if (value !== undefined && value !== null && String(value).trim()) fields[key] = String(value).trim(); };
+    const grapeHits = ocrHits(folded, OCR_GRAPES);
+    const grapeLabels = [];
+    for (const h of grapeHits) if (!grapeLabels.includes(h.item.label)) grapeLabels.push(h.item.label);
+    if (grapeLabels.length) put('grape', grapeLabels.slice(0, 3).join(' / '));
+    const regionHit = ocrHits(folded, OCR_REGIONS)[0];
+    if (regionHit) put('region', regionHit.item.label);
+    const countryHit = ocrHits(folded, OCR_COUNTRIES)[0];
+    if (countryHit) put('country', countryHit.item.label);
+    else if (regionHit && regionHit.item.country) put('country', regionHit.item.country);
+    const vintageMatches = (folded.match(/\b(?:19\d{2}|20\d{2})\b/g) || []).filter((y) => Number(y) <= new Date().getFullYear() + 1);
+    if (vintageMatches.length) put('vintage', vintageMatches[vintageMatches.length - 1]);
+    else if (/\bNON VINTAGE\b|\bNV\b/.test(folded)) put('vintage', 'NV');
+    const abvMatch = /\b(?:ALC(?:OHOL)?\.?\s*)?(\d{1,2}(?:[.,]\d{1,2})?)\s*%\s*(?:VOL\.?|ALC\.?|ALCOHOL)?\b/.exec(folded);
+    if (abvMatch) {
+      const n = Number(abvMatch[1].replace(',', '.'));
+      if (n >= 4 && n <= 25) put('abv', n.toFixed(1).replace(/\.0$/, '') + '%');
+    }
+    const wineType = inferOcrWineType(folded, grapeHits);
+    if (wineType) put('wineType', wineType);
+    const validLines = lines.filter((l) => l.conf >= 30 || lines.length <= 2);
+    const makerLine = validLines.find((l) => !OCR_DISCLAIMER_RE.test(foldOcr(l.text)) && OCR_MAKER_RE.test(foldOcr(l.text)));
+    if (makerLine) put('maker', cleanOcrLine(makerLine.text).slice(0, 100));
+    const nonMeta = validLines.filter((l) => l !== makerLine && !isOcrMetaLine(l.text));
+    const maxH = Math.max(0, ...nonMeta.map((l) => l.h));
+    let name = '';
+    if (maxH > 0) {
+      const tall = nonMeta.filter((l) => l.h >= maxH * 0.68 && l.conf >= 45);
+      if (tall.length) name = joinOcrName(tall.map((l) => l.text));
+    }
+    if (!name && nonMeta.length) {
+      const best = [...nonMeta].sort((a, b) => (b.h - a.h) || (b.conf - a.conf) || (a.y - b.y))[0];
+      name = joinOcrName([best.text]);
+    }
+    if (!name && makerLine) name = joinOcrName([makerLine.text]);
+    if (name) put('name', name);
+    const ordered = {};
+    for (const key of ['name', 'maker', 'vintage', 'wineType', 'grape', 'region', 'country', 'abv']) {
+      if (fields[key] !== undefined) ordered[key] = fields[key];
+    }
+    return {fields: ordered, rawText: rawText.slice(0, 2000), lines, confidence: Number(data && data.confidence) || 0};
+  }
+
   const state = {
     store: {version: 1, entries: [], prefs: {hidePrice: true, hideLocation: true}},
     photos: new Map(),
@@ -770,6 +1035,11 @@ a{color:inherit;}
   let detailEntryId = null;
   let guessState = null;
   let toastTimer = null;
+  let photoDrag = null;
+  let ocrWorkerPromise = null;
+  let ocrQueue = Promise.resolve();
+  let ocrLogSink = null;
+  let ocrRunSeq = 0;
 
   /* ---------- DOM refs ---------- */
   const appShell = $('#appShell');
@@ -901,6 +1171,25 @@ a{color:inherit;}
     const n = Number(v);
     return Number.isFinite(n) ? clamp(Math.round(n), 0, 3) : 0;
   }
+  function defaultPhotoView() {
+    return {x: 0.5, y: 0.5, zoom: 1};
+  }
+  function normalizePhotoView(raw) {
+    const x = raw && raw.x !== undefined ? Number(raw.x) : NaN;
+    const y = raw && raw.y !== undefined ? Number(raw.y) : NaN;
+    const zoom = raw && raw.zoom !== undefined ? Number(raw.zoom) : NaN;
+    return {
+      x: Number.isFinite(x) ? clamp(x, 0, 1) : 0.5,
+      y: Number.isFinite(y) ? clamp(y, 0, 1) : 0.5,
+      zoom: Number.isFinite(zoom) ? clamp(zoom, 1, 2.6) : 1
+    };
+  }
+  function photoViewCSS(raw) {
+    const v = normalizePhotoView(raw);
+    const px = (v.x * 100).toFixed(2);
+    const py = (v.y * 100).toFixed(2);
+    return `object-fit:cover;object-position:${px}% ${py}%;transform:scale(${v.zoom.toFixed(3)});transform-origin:${px}% ${py}%;`;
+  }
   function normalizeEntry(raw) {
     if (!raw || typeof raw !== 'object') return null;
     const name = norm(raw.name);
@@ -921,6 +1210,7 @@ a{color:inherit;}
       abv: norm(raw.abv).slice(0, 20),
       price: rawPrice !== null && Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : null,
       photoId: raw.photoId ? norm(raw.photoId) : null,
+      photoView: normalizePhotoView(raw.photoView),
       note: norm(raw.note).slice(0, 500),
       tags: joinUnique((Array.isArray(raw.tags) ? raw.tags : []).map((t) => norm(t).slice(0, 24))).slice(0, 30),
       rating: Number.isFinite(review) && review > 0 ? clamp(review, 0.5, 5) : null,
@@ -1072,7 +1362,7 @@ a{color:inherit;}
     const rating = e.rating ? `<span class="tc-rating">${ic('star', 'fill')}${Number(e.rating).toFixed(1)}</span>` : '';
     const artOverlays = `<span class="tc-no">No. ${padNo(e.no)}</span>${rating}`;
     const art = photo
-      ? `<span class="tc-art"><img src="${esc(photo)}" alt="" loading="lazy">${artOverlays}</span>`
+      ? `<span class="tc-art"><img src="${esc(photo)}" alt="" loading="lazy" style="${photoViewCSS(e.photoView)}">${artOverlays}</span>`
       : `<span class="tc-art" style="${artStyle(e.wineType)}"><span class="fallback-ring"></span><span class="fallback-glyph">${esc(firstGlyph(e.name))}</span><span class="fallback-kind">${esc(typeLabel(e.wineType))}</span>${artOverlays}</span>`;
     const makerLine = e.maker || typeLabel(e.wineType);
     const placeLine = [e.region, e.country].filter(Boolean).join('，') || '风土未记录';
@@ -1325,10 +1615,11 @@ a{color:inherit;}
       <div class="about-block">
         <b>本地优先 · 无账号 · 无服务器</b><br>
         文字记录保存在当前浏览器的 localStorage，照片会先压缩再保存在 IndexedDB。换设备、换浏览器或清除站点数据不会自动同步，请定期导出备份。<br>
+        酒标自动预填写由本机 OCR 完成，照片不会上传；首次识读需联网从 CDN 下载识别模型，结果只是草稿，任何字段都可手工修改。<br>
         导入备份会按记录 ID 合并；删除、清空与清除站点数据不可撤销。
         ${state.dbAvailable ? '' : '<br><b>当前浏览器无法使用照片数据库，照片只在本次打开期间有效。</b>'}
       </div>
-      <p class="app-version">My Cellar · standalone app v1.0 · 单文件 HTML<br>所有酒款内容均为用户自行录入，本应用不提供自动识别或联网服务。</p>`;
+      <p class="app-version">My Cellar · standalone app v1.1 · 单文件 HTML<br>酒标识别与预填写只是辅助，最终内容由你确认后保存。</p>`;
   }
 
   function renderAll() {
@@ -1399,7 +1690,7 @@ a{color:inherit;}
     const shortRegion = e.region.length > 10 ? e.region.slice(0, 9) + '…' : e.region;
     const stamp = e.region ? `<span class="da-stamp"><small>${esc(e.country || 'TERROIR')}</small><strong>${esc(shortRegion)}</strong><em>FOUND</em></span>` : '';
     const visual = photo
-      ? `<img src="${esc(photo)}" alt="${esc(e.name)} 的酒标照片">`
+      ? `<img src="${esc(photo)}" alt="${esc(e.name)} 的酒标照片" style="${photoViewCSS(e.photoView)}">`
       : `<span class="detail-ring"></span><span class="detail-glyph">${esc(firstGlyph(e.name))}</span><span class="detail-kind">${esc(typeLabel(e.wineType))}</span>`;
     const sub = [e.vintage, typeLabel(e.wineType), e.region, e.country].filter(Boolean).join(' · ');
     const tags = e.tags.length ? `<div class="detail-tags">${e.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '';
@@ -1499,7 +1790,8 @@ a{color:inherit;}
       name: '', maker: '', vintage: '', wineType: 'red', grape: '', region: '', country: '', abv: '', price: '',
       note: '', tags: [], rating: 0,
       taste: {acidity: 0, tannins: 0, sweetness: 0, body: 0},
-      date: todayInput(), time: nowTime(), place: '', occasion: '', pairing: '', decanting: ''
+      date: todayInput(), time: nowTime(), place: '', occasion: '', pairing: '', decanting: '',
+      photoView: defaultPhotoView()
     };
   }
   function choiceOptions(list, selected) {
@@ -1509,20 +1801,27 @@ a{color:inherit;}
   }
   function photoAreaHTML() {
     if (editor.draftPhoto) {
-      return `<div class="photo-preview">
-          <img src="${esc(editor.draftPhoto.dataUrl)}" alt="酒标照片预览">
-          <span class="photo-badge">${ic('image')} 酒标照片已就绪</span>
+      const v = normalizePhotoView(editor.draft.photoView);
+      const zoomPct = Math.round(v.zoom * 100);
+      return `<div class="photo-preview" id="photoStage" data-photo-stage aria-label="酒标照片取景框">
+          <img class="photo-view-img" src="${esc(editor.draftPhoto.dataUrl)}" alt="酒标照片预览" draggable="false" style="${photoViewCSS(v)}">
+          <span class="photo-badge">${ic('image')} 拖动照片调整酒标位置</span>
+        </div>
+        <div class="photo-controls">
+          <label class="zoom-control"><span>缩放</span><input type="range" id="photoZoom" min="100" max="260" step="1" value="${zoomPct}" aria-label="酒标照片缩放比例"><b id="photoZoomLabel">${zoomPct}%</b></label>
+          <button type="button" class="btn-photo reset" data-action="reset-photo-view">${ic('refresh')} 复位</button>
         </div>
         <div class="photo-actions">
           <button type="button" class="btn-photo" data-action="pick-camera">${ic('camera')} 重新拍摄</button>
           <button type="button" class="btn-photo" data-action="pick-gallery">${ic('image')} 换一张</button>
           <button type="button" class="btn-photo remove" data-action="remove-photo">${ic('close')} 移除照片</button>
-        </div>`;
+        </div>
+        <div class="ocr-panel" id="ocrPanel" data-ocr-status="${esc(editor.ocr.status)}">${ocrPanelHTML()}</div>`;
     }
     return `<div class="photo-drop">
         <div class="pd-icon">${ic('camera')}</div>
-        <b>拍下酒标，或从相册选一张</b>
-        <small>照片会压缩后只保存在这台设备上，不会上传。</small>
+        <b>拍下酒标、选一张，或把照片拖到这里</b>
+        <small>桌面端可直接拖入图片文件。照片会在本机压缩并保存，不会上传；添加后还可自动识读酒标、预填空白项。</small>
         <div class="photo-actions" style="justify-content:center">
           <button type="button" class="btn-photo" data-action="pick-camera">${ic('camera')} 拍照</button>
           <button type="button" class="btn-photo" data-action="pick-gallery">${ic('image')} 从相册选择</button>
@@ -1531,6 +1830,7 @@ a{color:inherit;}
   }
   function renderEditor() {
     if (!editor) return;
+    photoDrag = null;
     const d = editor.draft;
     const before = $('#editorScroll');
     const prevScroll = before ? before.scrollTop : 0;
@@ -1610,6 +1910,7 @@ a{color:inherit;}
         <button type="button" class="btn-primary" data-action="save-entry" ${editor.busy ? 'disabled' : ''}>${ic('check')} ${editor.busy ? '保存中…' : (isNew ? '保存到酒窖' : '保存修改')}</button>
         <p class="editor-required-hint">记录保存在当前浏览器，不会上传到服务器</p>
       </div>
+      <div class="drop-veil">${ic('upload')}<span>松开即可使用这张酒标照片</span></div>
     </div>`;
     editorOverlay.classList.add('open');
     editorOverlay.setAttribute('aria-hidden', 'false');
@@ -1631,23 +1932,27 @@ a{color:inherit;}
         draftPhoto: photo && e.photoId ? {id: e.photoId, dataUrl: photo} : null,
         busy: false,
         error: '',
+        ocr: initialOcrState(),
+        typeTouched: true,
         draft: {
           name: e.name, maker: e.maker, vintage: e.vintage, wineType: e.wineType, grape: e.grape, region: e.region,
           country: e.country, abv: e.abv, price: e.price === null ? '' : String(e.price),
           note: e.note, tags: [...e.tags], rating: e.rating || 0,
           taste: {acidity: e.taste.acidity, tannins: e.taste.tannins, sweetness: e.taste.sweetness, body: e.taste.body},
-          date: e.date, time: e.time, place: e.place, occasion: e.occasion, pairing: e.pairing, decanting: e.decanting
+          date: e.date, time: e.time, place: e.place, occasion: e.occasion, pairing: e.pairing, decanting: e.decanting,
+          photoView: normalizePhotoView(e.photoView)
         }
       };
     } else {
       editor = {
         mode: 'new', entryId: null, returnTo: state.currentTab, originalPhotoId: null, draftPhoto: null,
-        busy: false, error: '', draft: blankDraft()
+        busy: false, error: '', typeTouched: false, ocr: initialOcrState(), draft: blankDraft()
       };
     }
     renderEditor();
   }
   function closeEditor() {
+    photoDrag = null;
     editor = null;
     editorOverlay.classList.remove('open');
     editorOverlay.setAttribute('aria-hidden', 'true');
@@ -1658,6 +1963,7 @@ a{color:inherit;}
     const field = t.dataset.field;
     if (!field) return;
     editor.draft[field] = t.value;
+    if (t.classList) t.classList.remove('ocr-filled');
     if (field === 'note') {
       const c = $('#noteCount');
       if (c) c.textContent = `${t.value.length}/240`;
@@ -1684,6 +1990,218 @@ a{color:inherit;}
       img.src = src;
     });
   }
+
+  /* ---------- OCR: load a local worker, read the framed label, prefill blanks ---------- */
+  function initialOcrState() {
+    return {status: 'idle', progress: 0, stage: '', fields: [], message: '', rawText: '', runId: 0, detected: 0};
+  }
+  function loadOcrScript(src) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-ocr-lib]');
+      if (existing && window.Tesseract) { resolve(); return; }
+      if (existing) existing.remove();
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.dataset.ocrLib = '1';
+      s.onload = () => resolve();
+      s.onerror = () => { s.remove(); reject(new Error('OCR script failed to load')); };
+      document.head.appendChild(s);
+    });
+  }
+  async function getOcrWorker() {
+    if (ocrWorkerPromise) return ocrWorkerPromise;
+    ocrWorkerPromise = (async () => {
+      if (!window.Tesseract) await loadOcrScript(OCR_SCRIPT_URL);
+      if (!window.Tesseract) throw new Error('OCR library unavailable');
+      const worker = await window.Tesseract.createWorker(['eng', 'chi_sim'], 1, {
+        langPath: OCR_LANG_PATH,
+        logger: (m) => { if (ocrLogSink) ocrLogSink(m); },
+        errorHandler: (err) => { console.warn('OCR worker:', err && err.message ? err.message : err); }
+      });
+      await worker.setParameters({tessedit_pageseg_mode: '11'});
+      return worker;
+    })();
+    try { return await ocrWorkerPromise; }
+    catch (err) { ocrWorkerPromise = null; throw err; }
+  }
+  function withOcrTimeout(promise, ms, message) {
+    return new Promise((resolve, reject) => {
+      let done = false;
+      const timer = setTimeout(() => { if (!done) { done = true; reject(new Error(message)); } }, ms);
+      Promise.resolve(promise).then(
+        (value) => { if (!done) { done = true; clearTimeout(timer); resolve(value); } },
+        (err) => { if (!done) { done = true; clearTimeout(timer); reject(err); } }
+      );
+    });
+  }
+  async function prepareOcrImage(dataUrl, view) {
+    const img = await loadImage(dataUrl);
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    const W = 2400;
+    const H = Math.round(W / OCR_VIEW_ASPECT);
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#F4EBDD';
+    ctx.fillRect(0, 0, W, H);
+    const v = normalizePhotoView(view);
+    const base = Math.max(W / iw, H / ih);
+    const dw = iw * base * v.zoom;
+    const dh = ih * base * v.zoom;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, v.x * (W - dw), v.y * (H - dh), dw, dh);
+    return canvas.toDataURL('image/jpeg', 0.94);
+  }
+  function ocrPanelHTML() {
+    const o = editor.ocr;
+    if (o.status === 'loading' || o.status === 'working') {
+      const pct = Math.round(clamp(o.progress, 0, 0.99) * 100);
+      return `<div class="ocr-top"><span class="ocr-spark">${ic('sparkle')}</span><b>${esc(o.stage || '正在准备自动识读…')}</b><span class="ocr-pct">${pct}%</span></div>
+        <div class="ocr-bar"><i style="width:${pct}%"></i></div>
+        <p class="ocr-note">首次会在本机下载中英文识别模型（需要联网）；照片本身不会离开这台设备。</p>`;
+    }
+    if (o.status === 'done') {
+      const labels = (o.fields || []).map((f) => OCR_FIELD_LABELS[f]).filter(Boolean);
+      const summary = labels.length
+        ? `已根据酒标预填：${labels.map((label) => `<span>${esc(label)}</span>`).join('')}`
+        : (o.detected ? '已识读完成，但对应的身份字段已有内容，未覆盖你的填写。' : '没有从这张酒标中提取到可用的信息，请手动填写。');
+      return `<div class="ocr-top"><span class="ocr-spark">${ic('sparkle')}</span><b>酒标识读完成</b><button type="button" class="ocr-retry" data-action="ocr-run">重新识读</button></div>
+        <p class="ocr-result">${summary}</p>
+        <p class="ocr-note">识读结果只是草稿：请核对，并可随时直接修改任何字段。调整取景后可重新识读。</p>
+        ${o.rawText ? `<details class="ocr-raw"><summary>查看识读到的文字</summary><pre>${esc(o.rawText)}</pre></details>` : ''}`;
+    }
+    if (o.status === 'error') {
+      return `<div class="ocr-top"><span class="ocr-spark subtle">${ic('sparkle')}</span><b>自动识读暂不可用</b><button type="button" class="ocr-retry" data-action="ocr-run">再试一次</button></div>
+        <p class="ocr-note">${esc(o.message || '请检查网络后重试；不影响手动填写。')}</p>`;
+    }
+    return `<div class="ocr-top"><span class="ocr-spark">${ic('sparkle')}</span><b>酒标自动预填写</b><button type="button" class="ocr-run" data-action="ocr-run">${ic('sparkle')} 识读酒标</button></div>
+      <p class="ocr-note">可选择让本机从酒标照片识读酒名、酒庄、年份、葡萄、产区等信息，并只补全空白项；你随时可以手工修改。</p>`;
+  }
+  function updateOcrPanel() {
+    if (!editor) return;
+    const host = $('#ocrPanel');
+    if (!host) return;
+    host.dataset.ocrStatus = editor.ocr.status;
+    host.innerHTML = ocrPanelHTML();
+  }
+  function ocrHandleProgress(ocrState, m, isCurrent) {
+    if (!isCurrent()) return;
+    const status = String(m.status || '');
+    const p = clamp(Number(m.progress) || 0, 0, 1);
+    let overall = ocrState.progress;
+    let label = ocrState.stage;
+    if (status.includes('recognizing text')) {
+      overall = Math.max(ocrState.progress, 0.76 + p * 0.23);
+      label = '正在识读酒标文字…';
+      ocrState.status = 'working';
+    } else if (status.includes('loading language')) {
+      overall = Math.max(ocrState.progress, 0.28 + p * 0.30);
+      label = '首次下载中英文识别模型…';
+    } else if (status.includes('tesseract core') || status.includes('initializing tesseract')) {
+      overall = Math.max(ocrState.progress, 0.08 + p * 0.18);
+      label = '准备本机 OCR 引擎…';
+    } else if (status.includes('initializing api')) {
+      overall = Math.max(ocrState.progress, 0.60 + p * 0.12);
+      label = '初始化识读引擎…';
+    } else if (status.includes('loading script') || status.includes('loading tesseract')) {
+      overall = Math.max(ocrState.progress, 0.05 + p * 0.04);
+      label = '准备本机 OCR 引擎…';
+    }
+    if (status === 'recognizing text' && p >= 0.999) overall = Math.min(overall, 0.99);
+    if (overall >= ocrState.progress) {
+      ocrState.progress = overall;
+      if (label) ocrState.stage = label;
+    }
+    const now = performance.now();
+    if (!ocrState._lastPaint || now - ocrState._lastPaint > 90 || (status === 'recognizing text' && p >= 1)) {
+      ocrState._lastPaint = now;
+      updateOcrPanel();
+    }
+  }
+  function applyOcrFields(fields, ocrState) {
+    const applied = [];
+    if (!editor) return applied;
+    const limits = {name: 100, maker: 100, vintage: 20, grape: 120, region: 100, country: 60, abv: 20};
+    for (const key of Object.keys(fields || {})) {
+      const value = String(fields[key] || '').trim();
+      if (!value) continue;
+      if (key === 'wineType') {
+        if (editor.typeTouched || !TYPE_LABEL[value] || editor.draft.wineType === value) continue;
+        editor.draft.wineType = value;
+        $$('#editorOverlay .type-chip').forEach((b) => {
+          const on = b.dataset.type === value;
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        applied.push('wineType');
+      } else if (limits[key]) {
+        if (norm(editor.draft[key]) !== '') continue;
+        editor.draft[key] = value.slice(0, limits[key]);
+        const el = $(`#editorOverlay [data-field="${key}"]`);
+        if (el) {
+          el.value = editor.draft[key];
+          el.classList.add('ocr-filled');
+        }
+        applied.push(key);
+      }
+    }
+    if (norm(editor.draft.name) && editor.error) editor.error = '';
+    return applied;
+  }
+  function runLabelOCR(targetEditor = editor) {
+    if (!targetEditor || targetEditor !== editor || !editor.draftPhoto) return;
+    const ocrState = editor.ocr;
+    if (ocrState.status === 'loading' || ocrState.status === 'working') return;
+    const photo = editor.draftPhoto;
+    const photoId = photo.id;
+    const view = normalizePhotoView(editor.draft.photoView);
+    const runId = ++ocrRunSeq;
+    Object.assign(ocrState, {status: 'loading', progress: 0.03, stage: '正在准备本机 OCR 引擎…', fields: [], message: '', rawText: '', runId, detected: 0});
+    updateOcrPanel();
+    const isCurrent = () => editor === targetEditor && targetEditor.ocr === ocrState && ocrState.runId === runId && targetEditor.draftPhoto && targetEditor.draftPhoto.id === photoId;
+    const task = async () => {
+      if (!isCurrent()) return;
+      const sink = (m) => { if (isCurrent()) ocrHandleProgress(ocrState, m, isCurrent); };
+      ocrLogSink = sink;
+      try {
+        const worker = await withOcrTimeout(getOcrWorker(), 90000, '识别引擎加载超时，请检查网络后重试。');
+        if (!isCurrent()) return;
+        ocrState.status = 'working';
+        ocrState.stage = '正在识读酒标文字…';
+        ocrState.progress = Math.max(ocrState.progress, 0.72);
+        updateOcrPanel();
+        const input = await prepareOcrImage(photo.dataUrl, view);
+        if (!isCurrent()) return;
+        const result = await withOcrTimeout(worker.recognize(input, {}, {text: true, blocks: true}), 90000, '酒标识读超时，请重试或手动填写。');
+        if (!isCurrent()) return;
+        const parsed = parseLabelTextData(result.data || {});
+        const applied = applyOcrFields(parsed.fields, ocrState);
+        ocrState.fields = applied;
+        ocrState.rawText = parsed.rawText;
+        ocrState.detected = Object.keys(parsed.fields).length;
+        ocrState.status = 'done';
+        ocrState.progress = 0.99;
+        ocrState.stage = '';
+        updateOcrPanel();
+        if (applied.length) showToast(`已从酒标预填 ${applied.length} 项，请核对后修改`);
+      } catch (err) {
+        if (!isCurrent()) return;
+        console.warn('Label OCR failed:', err && err.message ? err.message : err);
+        ocrState.status = 'error';
+        ocrState.stage = '';
+        ocrState.message = '自动识读没有成功，可能是识别模型加载失败或网络中断。请检查网络后再试，手动填写不受影响。';
+        updateOcrPanel();
+      } finally {
+        if (ocrLogSink === sink) ocrLogSink = null;
+      }
+    };
+    ocrQueue = ocrQueue.then(task, task).catch((err) => { console.warn('OCR queue:', err); });
+  }
+
   async function compressImage(file) {
     if (!file) throw new Error('No file');
     if (file.size > 35 * 1024 * 1024) throw new Error('Image too large');
@@ -1711,15 +2229,21 @@ a{color:inherit;}
   async function handlePhotoFile(file) {
     if (!editor || !file) return;
     const targetEditor = editor;
+    editorOverlay.classList.remove('is-dragging');
     const looksImage = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(file.name || '');
     if (!looksImage) { showToast('请选择酒标照片（图片文件）'); return; }
     try {
       const dataUrl = await compressImage(file);
       if (!editor || editor !== targetEditor) return;
       editor.draftPhoto = {id: uid('p'), dataUrl};
+      editor.draft.photoView = defaultPhotoView();
+      editor.ocr = initialOcrState();
+      photoDrag = null;
       editor.error = '';
       renderEditor();
-      showToast('照片已添加');
+      const shouldAuto = ['name', 'maker', 'vintage', 'grape', 'region', 'country', 'abv'].some((f) => !norm(editor.draft[f])) || !editor.typeTouched;
+      showToast(shouldAuto ? '照片已添加，正在自动识读酒标…' : '照片已添加，可点“识读酒标”补全空白项');
+      if (shouldAuto) runLabelOCR(editor);
     } catch (err) {
       showToast('这张照片无法读取，请换一张 JPG / PNG 图片');
     }
@@ -1778,6 +2302,7 @@ a{color:inherit;}
       abv: norm(d.abv).slice(0, 20),
       price,
       photoId: newPhotoId,
+      photoView: normalizePhotoView(d.photoView),
       note: norm(d.note).slice(0, 500),
       tags: joinUnique((d.tags || []).map((t) => norm(t).slice(0, 24))).slice(0, 30),
       rating: d.rating ? clamp(Number(d.rating), 1, 5) : null,
@@ -1863,18 +2388,18 @@ a{color:inherit;}
     kept[maxLines - 1] = last.replace(/[\s，。、,.;；:：]+$/g, '') + '…';
     return kept;
   }
-  function drawCoverImage(ctx, img, x, y, w, h, r) {
+  function drawCoverImage(ctx, img, x, y, w, h, r, view) {
     ctx.save();
     rrPath(ctx, x, y, w, h, r);
     ctx.clip();
     const iw = img.naturalWidth || img.width;
     const ih = img.naturalHeight || img.height;
-    const scale = Math.max(w / iw, h / ih);
-    const sw = w / scale;
-    const sh = h / scale;
-    const sx = (iw - sw) / 2;
-    const sy = (ih - sh) / 2;
-    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    const v = normalizePhotoView(view);
+    const base = Math.max(w / iw, h / ih);
+    const dw = iw * base * v.zoom;
+    const dh = ih * base * v.zoom;
+    // Keep the chosen focal point of the photo at the matching point of the frame.
+    ctx.drawImage(img, x + v.x * (w - dw), y + v.y * (h - dh), dw, dh);
     ctx.restore();
   }
   function drawFallbackBottle(ctx, x, y, w, h, style, entry) {
@@ -2038,7 +2563,7 @@ a{color:inherit;}
     ctx.clip();
     if (photo) {
       const img = await loadImage(photo);
-      drawCoverImage(ctx, img, px, py, pw, ph, pr);
+      drawCoverImage(ctx, img, px, py, pw, ph, pr, entry.photoView);
     } else {
       drawFallbackBottle(ctx, px, py, pw, ph, style, entry);
     }
@@ -2518,6 +3043,85 @@ a{color:inherit;}
   }
 
   /* =========================================================
+     Photo framing + drag & drop
+     ========================================================= */
+  function applyPhotoViewToStage() {
+    if (!editor || !editor.draftPhoto) return;
+    const stage = $('#photoStage');
+    if (!stage) return;
+    const img = stage.querySelector('.photo-view-img');
+    if (!img) return;
+    const v = normalizePhotoView(editor.draft.photoView);
+    const px = (v.x * 100).toFixed(2);
+    const py = (v.y * 100).toFixed(2);
+    img.style.objectFit = 'cover';
+    img.style.objectPosition = `${px}% ${py}%`;
+    img.style.transformOrigin = `${px}% ${py}%`;
+    img.style.transform = `scale(${v.zoom.toFixed(3)})`;
+  }
+  function resetPhotoView() {
+    if (!editor || !editor.draftPhoto) return;
+    editor.draft.photoView = defaultPhotoView();
+    applyPhotoViewToStage();
+    const slider = $('#photoZoom');
+    if (slider) slider.value = '100';
+    const label = $('#photoZoomLabel');
+    if (label) label.textContent = '100%';
+  }
+  function photoPointerStart(event) {
+    if (!editor || !editor.draftPhoto || photoDrag) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const stage = event.target.closest && event.target.closest('#photoStage');
+    if (!stage) return;
+    const img = stage.querySelector('.photo-view-img');
+    if (!img || !img.naturalWidth) return;
+    photoDrag = {
+      pointerId: event.pointerId,
+      stage,
+      img,
+      startX: event.clientX,
+      startY: event.clientY,
+      baseView: normalizePhotoView(editor.draft.photoView),
+      iw: img.naturalWidth,
+      ih: img.naturalHeight,
+      W: stage.clientWidth,
+      H: stage.clientHeight
+    };
+    try { stage.setPointerCapture(event.pointerId); } catch (err) { /* pointer capture is optional */ }
+    stage.classList.add('dragging');
+    event.preventDefault();
+  }
+  function photoPointerMove(event) {
+    if (!photoDrag || !editor || event.pointerId !== photoDrag.pointerId) return;
+    const d = photoDrag;
+    const dx = event.clientX - d.startX;
+    const dy = event.clientY - d.startY;
+    const base = Math.max(d.W / d.iw, d.H / d.ih);
+    const dw = d.iw * base * d.baseView.zoom;
+    const dh = d.ih * base * d.baseView.zoom;
+    let x = d.baseView.x;
+    let y = d.baseView.y;
+    if (dw - d.W > 0.5) x = clamp(d.baseView.x + dx / (d.W - dw), 0, 1);
+    if (dh - d.H > 0.5) y = clamp(d.baseView.y + dy / (d.H - dh), 0, 1);
+    editor.draft.photoView = {x, y, zoom: d.baseView.zoom};
+    applyPhotoViewToStage();
+    event.preventDefault();
+  }
+  function photoPointerEnd(event) {
+    if (!photoDrag) return;
+    if (event && event.pointerId !== undefined && event.pointerId !== photoDrag.pointerId) return;
+    try { photoDrag.stage.releasePointerCapture(photoDrag.pointerId); } catch (err) { /* already released */ }
+    photoDrag.stage.classList.remove('dragging');
+    photoDrag = null;
+  }
+  function hasFileDrag(event) {
+    return !!(event.dataTransfer && Array.from(event.dataTransfer.types || []).includes('Files'));
+  }
+  function clearDropState() {
+    editorOverlay.classList.remove('is-dragging');
+  }
+
+  /* =========================================================
      Events
      ========================================================= */
   appShell.addEventListener('click', async (event) => {
@@ -2529,7 +3133,16 @@ a{color:inherit;}
         'close-editor': () => closeEditor(),
         'pick-camera': () => cameraInput.click(),
         'pick-gallery': () => galleryInput.click(),
-        'remove-photo': () => { if (editor && editor.draftPhoto) { editor.draftPhoto = null; renderEditor(); } },
+        'remove-photo': () => {
+          if (!editor || !editor.draftPhoto) return;
+          photoDrag = null;
+          editor.draftPhoto = null;
+          editor.draft.photoView = defaultPhotoView();
+          editor.ocr = initialOcrState();
+          renderEditor();
+        },
+        'ocr-run': () => { if (editor) runLabelOCR(editor); },
+        'reset-photo-view': () => resetPhotoView(),
         'add-custom-tag': () => addCustomTag(),
         'save-entry': () => saveEditor(),
         'close-detail': () => closeDetail(),
@@ -2565,7 +3178,10 @@ a{color:inherit;}
     const typeEl = event.target.closest('[data-type]');
     if (typeEl && editor) {
       const val = typeEl.dataset.type;
-      if (TYPE_LABEL[val] && editor.draft.wineType !== val) { editor.draft.wineType = val; renderEditor(); }
+      if (TYPE_LABEL[val]) {
+        editor.typeTouched = true;
+        if (editor.draft.wineType !== val) { editor.draft.wineType = val; renderEditor(); }
+      }
       return;
     }
     const tagEl = event.target.closest('[data-tag]');
@@ -2616,6 +3232,13 @@ a{color:inherit;}
 
   appShell.addEventListener('input', (event) => {
     const t = event.target;
+    if (t.id === 'photoZoom' && editor && editor.draftPhoto) {
+      editor.draft.photoView = {...normalizePhotoView(editor.draft.photoView), zoom: clamp(Number(t.value) / 100, 1, 2.6)};
+      applyPhotoViewToStage();
+      const label = $('#photoZoomLabel');
+      if (label) label.textContent = `${Math.round(editor.draft.photoView.zoom * 100)}%`;
+      return;
+    }
     if (t.id === 'cellarSearch') {
       state.search = t.value;
       refreshCellarResults();
@@ -2681,6 +3304,34 @@ a{color:inherit;}
     event.target.value = '';
   });
   window.addEventListener('hashchange', handleGuessHash);
+  editorOverlay.addEventListener('pointerdown', photoPointerStart);
+  editorOverlay.addEventListener('pointermove', photoPointerMove);
+  editorOverlay.addEventListener('pointerup', photoPointerEnd);
+  editorOverlay.addEventListener('pointercancel', photoPointerEnd);
+  document.addEventListener('dragenter', (event) => {
+    if (!editor || !hasFileDrag(event)) return;
+    event.preventDefault();
+    editorOverlay.classList.add('is-dragging');
+  });
+  document.addEventListener('dragover', (event) => {
+    if (!editor || !hasFileDrag(event)) return;
+    event.preventDefault();
+    try { event.dataTransfer.dropEffect = 'copy'; } catch (err) { /* ignore */ }
+    editorOverlay.classList.add('is-dragging');
+  });
+  document.addEventListener('dragleave', (event) => {
+    if (!event.relatedTarget) clearDropState();
+  });
+  document.addEventListener('drop', async (event) => {
+    if (!editor || !hasFileDrag(event)) return;
+    event.preventDefault();
+    clearDropState();
+    const files = Array.from(event.dataTransfer.files || []);
+    if (!files.length) return;
+    const file = files.find((f) => f.type && f.type.startsWith('image/')) || files[0];
+    await handlePhotoFile(file);
+  });
+  document.addEventListener('dragend', clearDropState);
 
   /* ---------- boot ---------- */
   async function init() {
